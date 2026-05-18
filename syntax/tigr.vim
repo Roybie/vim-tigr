@@ -19,12 +19,12 @@ syn keyword tigrBoolean true false
 syn keyword tigrNull    null
 
 " --- Built-in functions (global) --------------------------------------
-syn keyword tigrBuiltin print str num int float bool floor ceil rand type gc
+syn keyword tigrBuiltin print str num int float bool floor ceil rand type gc join
 
 " --- Stdlib module names ----------------------------------------------
 syn keyword tigrModule Array Iter Object Map Set String Math Test JSON
 syn keyword tigrModule IO Os Path Time DateTime Random Bytes BigInt
-syn keyword tigrModule Channel Task Net Http Url
+syn keyword tigrModule Channel Net Http Url
 
 " --- Numbers ----------------------------------------------------------
 " Underscores are permitted between digits (1_000, 0xFF_FF).

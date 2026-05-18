@@ -6,11 +6,11 @@ let s:keywords = ['fn', 'if', 'else', 'for', 'while', 'break', 'continue',
       \ 'spawn', 'select', 'parallel', 'true', 'false', 'null']
 
 let s:builtins = ['print', 'str', 'num', 'int', 'float', 'bool',
-      \ 'floor', 'ceil', 'rand', 'type', 'gc']
+      \ 'floor', 'ceil', 'rand', 'type', 'gc', 'join']
 
 let s:modules = ['Array', 'Iter', 'Object', 'Map', 'Set', 'String',
       \ 'Math', 'Test', 'JSON', 'IO', 'Os', 'Path', 'Time',
-      \ 'DateTime', 'Random', 'Bytes', 'BigInt', 'Channel', 'Task',
+      \ 'DateTime', 'Random', 'Bytes', 'BigInt', 'Channel',
       \ 'Net', 'Http', 'Url']
 
 " Members of each stdlib module — `Module.<member>`.
@@ -65,7 +65,6 @@ let s:members = {
       \            'div', 'divmod', 'gcd', 'lcm', 'to_int', 'to_float',
       \            'to_str_radix'],
       \ 'Channel': ['new', 'send', 'recv', 'try_recv', 'close'],
-      \ 'Task': ['join'],
       \ 'Net': ['connect', 'connect_tls', 'listen', 'accept', 'bind',
       \         'close', 'read', 'read_exact', 'read_line', 'read_until',
       \         'read_all', 'write', 'send_to', 'recv_from', 'set_timeout',
