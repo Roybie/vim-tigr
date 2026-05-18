@@ -3,14 +3,15 @@
 
 let s:keywords = ['fn', 'if', 'else', 'for', 'while', 'break', 'continue',
       \ 'return', 'import', 'try', 'catch', 'raise', 'match',
-      \ 'true', 'false', 'null']
+      \ 'spawn', 'select', 'parallel', 'true', 'false', 'null']
 
 let s:builtins = ['print', 'str', 'num', 'int', 'float', 'bool',
       \ 'floor', 'ceil', 'rand', 'type', 'gc']
 
 let s:modules = ['Array', 'Iter', 'Object', 'Map', 'Set', 'String',
       \ 'Math', 'Test', 'JSON', 'IO', 'Os', 'Path', 'Time',
-      \ 'DateTime', 'Random']
+      \ 'DateTime', 'Random', 'Bytes', 'BigInt', 'Channel', 'Task',
+      \ 'Net', 'Http', 'Url']
 
 " Members of each stdlib module — `Module.<member>`.
 let s:members = {
@@ -48,6 +49,32 @@ let s:members = {
       \ 'DateTime': ['now', 'from_ms', 'to_ms', 'format', 'parse'],
       \ 'Random': ['seed', 'float', 'int', 'bool', 'choice', 'range',
       \            'shuffle'],
+      \ 'Bytes': ['new', 'from_array', 'from_hex', 'from_base64',
+      \           'from_string', 'to_array', 'to_hex', 'to_base64',
+      \           'to_string', 'concat', 'extend', 'push', 'slice',
+      \           'read_u8', 'read_u16_be', 'read_u16_le', 'read_u32_be',
+      \           'read_u32_le', 'read_u64_be', 'read_u64_le', 'read_i8',
+      \           'read_i16_be', 'read_i16_le', 'read_i32_be',
+      \           'read_i32_le', 'read_i64_be', 'read_i64_le',
+      \           'write_u8', 'write_u16_be', 'write_u16_le',
+      \           'write_u32_be', 'write_u32_le', 'write_u64_be',
+      \           'write_u64_le', 'write_i8', 'write_i16_be',
+      \           'write_i16_le', 'write_i32_be', 'write_i32_le',
+      \           'write_i64_be', 'write_i64_le'],
+      \ 'BigInt': ['new', 'parse', 'abs', 'sign', 'is_negative', 'pow',
+      \            'div', 'divmod', 'gcd', 'lcm', 'to_int', 'to_float',
+      \            'to_str_radix'],
+      \ 'Channel': ['new', 'send', 'recv', 'try_recv', 'close'],
+      \ 'Task': ['join'],
+      \ 'Net': ['connect', 'connect_tls', 'listen', 'accept', 'bind',
+      \         'close', 'read', 'read_exact', 'read_line', 'read_until',
+      \         'read_all', 'write', 'send_to', 'recv_from', 'set_timeout',
+      \         'local_addr', 'peer_addr'],
+      \ 'Http': ['request', 'get', 'post', 'put', 'delete', 'head',
+      \          'patch', 'text', 'json', 'read_request',
+      \          'write_response', 'serve'],
+      \ 'Url': ['parse', 'build', 'encode', 'decode', 'encode_query',
+      \         'parse_query'],
       \ }
 
 function! tigr#complete(findstart, base) abort
